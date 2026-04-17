@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sreenivasa Clinic - Admin Login</title>
+    <meta name="description" content="Sreenivasa Clinic secure administration portal for managing patient records and clinic operations.">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%232563eb'/%3E%3Cpath d='M35 25 C35 25 25 25 25 35 L25 50 C25 65 40 75 50 80 C60 75 75 65 75 50 L75 35 C75 25 65 25 65 25' stroke='white' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='52' r='8' stroke='white' stroke-width='3.5' fill='none'/%3E%3Cline x1='50' y1='44' x2='50' y2='37' stroke='white' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="login-container">
+        <div class="card login-card">
+            <!-- Stethoscope Logo -->
+            <div class="login-logo-container">
+                <div class="logo-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="white">
+                        <!-- Stethoscope SVG -->
+                        <path d="M20 8 C20 8 12 8 12 16 L12 32 C12 38 16 44 22 47 L22 50 C22 55.5 26.5 60 32 60 C37.5 60 42 55.5 42 50 L42 47 C48 44 52 38 52 32 L52 16 C52 8 44 8 44 8" 
+                              stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="12" cy="8" r="3.5" fill="white"/>
+                        <circle cx="52" cy="8" r="3.5" fill="white"/>
+                        <circle cx="32" cy="50" r="5" stroke="white" stroke-width="3" fill="none"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="logo-text">SREENIVASA CLINIC</h1>
+                    <div class="logo-subtitle">Healthcare Management Portal</div>
+                </div>
+            </div>
+
+            <h2 style="margin-bottom: 0.5rem; font-size: 1.35rem; font-weight: 700;">Welcome Back</h2>
+            <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 0.9rem;">Sign in to access the clinical dashboard</p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input type="email" id="email" class="form-input" placeholder="admin@clinic.com" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <input type="password" id="password" class="form-input" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+                <div id="loginError" style="color: var(--danger); font-size: 0.85rem; margin-bottom: 1rem; display: none; padding: 0.75rem; background: #fef2f2; border-radius: 8px; border: 1px solid #fecaca;"></div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 0.85rem 1.5rem; font-size: 0.95rem;">
+                    Sign In
+                </button>
+            </form>
+            
+            <div class="mt-4" style="display: flex; justify-content: center;">
+                <button id="themeToggle" class="btn btn-secondary" style="font-size: 0.78rem; gap: 0.4rem;">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    Toggle Theme
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { authService } from './js/services/auth.js';
+
+        const loginForm = document.getElementById('loginForm');
+        const loginError = document.getElementById('loginError');
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = loginForm.querySelector('button[type="submit"]');
+            btn.textContent = 'Signing in...';
+            btn.disabled = true;
+            loginError.style.display = 'none';
+
+            try {
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                await authService.login(email, password);
+                window.location.href = 'dashboard.html';
+            } catch (error) {
+                loginError.textContent = error.message;
+                loginError.style.display = 'block';
+                btn.textContent = 'Sign In';
+                btn.disabled = false;
+            }
+        });
+
+        // Theme Toggle Support
+        const themeBtn = document.getElementById('themeToggle');
+        themeBtn.addEventListener('click', () => {
+            const currentTheme = document.body.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+        });
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) document.body.setAttribute('data-theme', savedTheme);
+    </script>
+</body>
+</html>

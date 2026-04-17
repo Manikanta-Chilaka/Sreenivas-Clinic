@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sreenivas Clinic - Dashboard</title>
+    <meta name="description" content="Sreenivasa Clinic patient management dashboard for clinical administration.">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%232563eb'/%3E%3Cpath d='M35 25 C35 25 25 25 25 35 L25 50 C25 65 40 75 50 80 C60 75 75 65 75 50 L75 35 C75 25 65 25 65 25' stroke='white' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='52' r='8' stroke='white' stroke-width='3.5' fill='none'/%3E%3Cline x1='50' y1='44' x2='50' y2='37' stroke='white' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Ionicons for better UI feel -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+    <div class="layout">
+        <!-- Mobile Nav -->
+        <div class="mobile-nav">
+            <div style="display: flex; align-items: center; gap: 0.6rem;">
+                <div class="logo-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="white">
+                        <path
+                            d="M20 8 C20 8 12 8 12 16 L12 32 C12 38 16 44 22 47 L22 50 C22 55.5 26.5 60 32 60 C37.5 60 42 55.5 42 50 L42 47 C48 44 52 38 52 32 L52 16 C52 8 44 8 44 8"
+                            stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <circle cx="12" cy="8" r="3.5" fill="white" />
+                        <circle cx="52" cy="8" r="3.5" fill="white" />
+                        <circle cx="32" cy="50" r="5" stroke="white" stroke-width="3" fill="none" />
+                    </svg>
+                </div>
+                <span class="logo-text">SREENIVASA CLINIC</span>
+            </div>
+            <button id="mobileLogout" class="btn btn-secondary" style="padding: 0.5rem;"><ion-icon
+                    name="log-out-outline"></ion-icon></button>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="white">
+                        <path
+                            d="M20 8 C20 8 12 8 12 16 L12 32 C12 38 16 44 22 47 L22 50 C22 55.5 26.5 60 32 60 C37.5 60 42 55.5 42 50 L42 47 C48 44 52 38 52 32 L52 16 C52 8 44 8 44 8"
+                            stroke="white" stroke-width="3.5" fill="none" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <circle cx="12" cy="8" r="3.5" fill="white" />
+                        <circle cx="52" cy="8" r="3.5" fill="white" />
+                        <circle cx="32" cy="50" r="5" stroke="white" stroke-width="3" fill="none" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="logo-text">SREENIVASA CLINIC</span>
+                    <div class="logo-subtitle">Patient Management</div>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <li class="nav-item">
+                    <a href="dashboard.html" class="nav-link active">
+                        <ion-icon name="grid-outline"></ion-icon>
+                        <span class="nav-text">Dashboard</span>
+                    </a>
+                </li>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn btn-secondary"
+                    style="width: 100%; border: none; justify-content: flex-start;">
+                    <ion-icon name="log-out-outline"></ion-icon>
+                    <span class="nav-text">Sign Out</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="flex-between" style="margin-bottom: 2.5rem;">
+                <div>
+                    <h1>Welcome, Admin</h1>
+                    <p style="color: var(--text-muted);">Manage your patients and clinic records efficiently.</p>
+                </div>
+                <div style="display: flex; gap: 0.75rem; align-items: center;">
+                    <button id="themeToggle" class="btn btn-secondary" title="Toggle theme">
+                        <ion-icon name="moon-outline"></ion-icon>
+                    </button>
+                    <button id="openAddModal" class="btn btn-primary">
+                        <ion-icon name="add-outline"></ion-icon>
+                        Add Patient
+                    </button>
+                </div>
+            </header>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="card stat-card">
+                    <div class="stat-icon"
+                        style="background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(124, 58, 237, 0.1)); color: var(--accent);">
+                        <ion-icon name="people-outline"></ion-icon>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="totalPatients">0</div>
+                        <div class="stat-label">Total Patients</div>
+                    </div>
+                </div>
+                <div class="card stat-card">
+                    <div class="stat-icon"
+                        style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.1)); color: #10b981;">
+                        <ion-icon name="calendar-outline"></ion-icon>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-value" id="todayPatients">0</div>
+                        <div class="stat-label">Added Today</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table Section -->
+            <div class="card" style="padding: 0; overflow: hidden;">
+                <div style="padding: 1.5rem; border-bottom: 1px solid var(--border);" class="flex-between">
+                    <h3 style="font-size: 1.1rem;">Recent Patients</h3>
+                    <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                        <input type="text" id="searchInput" class="form-input" placeholder="Search phone or name..."
+                            style="width: 250px; margin-bottom: 0;">
+                        <button id="exportBtn" class="btn btn-secondary">
+                            <ion-icon name="download-outline"></ion-icon>
+                            Export CSV
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="patientTable">
+                        <thead>
+                            <tr>
+                                <th>Patient ID</th>
+                                <th>Patient Name</th>
+                                <th>Aadhar ID</th>
+                                <th>Phone Number</th>
+                                <th>Issue/Complaint</th>
+                                <th>Visit Date</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="patientList">
+                            <!-- Rows will be injected here via js/app.js with data-label attributes -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div style="padding: 1rem 1.5rem; border-top: 1px solid var(--border);" class="flex-between">
+                    <p id="showingText" style="font-size: 0.85rem; color: var(--text-muted);"></p>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button id="prevPage" class="btn btn-secondary">Prev</button>
+                        <button id="nextPage" class="btn btn-secondary">Next</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <div id="patientModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2 id="modalTitle" style="margin-bottom: 1.5rem; font-weight: 700;">Add New Patient</h2>
+            <form id="patientForm">
+                <input type="hidden" id="editPatientId">
+                <div class="form-group">
+                    <label class="form-label" for="patientName">Full Name</label>
+                    <input type="text" id="patientName" class="form-input" required placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="patientAadhar">Aadhar ID</label>
+                    <input type="text" id="patientAadhar" class="form-input" placeholder="1234 5678 9012">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="patientPhone">Phone Number</label>
+                    <input type="tel" id="patientPhone" class="form-input" required placeholder="+91 98765 43210">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="patientIssue">Issue/Complaint</label>
+                    <textarea id="patientIssue" class="form-input" style="min-height: 100px; resize: vertical;"
+                        placeholder="Brief description of the health issue..."></textarea>
+                </div>
+                <!-- Consent Checkbox -->
+                <div class="form-group consent-box">
+                    <input type="checkbox" id="patientConsent" required>
+                    <label for="patientConsent">
+                        I confirm that the patient has provided <strong>explicit consent</strong> to store and process
+                        their data for clinical purposes.
+                    </label>
+                </div>
+                <div class="flex-between mt-4" style="gap: 1rem;">
+                    <button type="button" class="btn btn-secondary" style="flex: 1; justify-content: center;"
+                        onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" style="flex: 1; justify-content: center;">Save
+                        Patient</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Delete Confirmation Modal -->
+    <div id="deleteModal" class="modal-overlay hidden">
+        <div class="modal-content" style="max-width: 420px; text-align: center;">
+            <div
+                style="width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, #fef2f2, #fee2e2); display: flex; align-items: center; justify-content: center; margin: 0 auto 1.25rem; border: 1px solid #fecaca;">
+                <ion-icon name="alert-circle-outline" style="font-size: 2rem; color: #ef4444;"></ion-icon>
+            </div>
+            <h2 style="font-weight: 700;">Delete Patient?</h2>
+            <p style="color: var(--text-muted); margin: 0.75rem 0 1.5rem; font-size: 0.9rem;">This action cannot be
+                undone. The patient record will be permanently removed.</p>
+
+            <div class="delete-consent-box" style="margin-bottom: 1.5rem;">
+                <input type="checkbox" id="confirmDeleteCheckbox">
+                <label for="confirmDeleteCheckbox">
+                    I understand that this patient's medical history will be <strong>permanently removed</strong> from
+                    the system.
+                </label>
+            </div>
+
+            <div class="flex-between" style="gap: 1rem;">
+                <button class="btn btn-secondary" style="flex: 1; justify-content: center;"
+                    onclick="closeDeleteModal()">Cancel</button>
+                <button id="confirmDeleteBtn" class="btn btn-danger" style="flex: 1; justify-content: center;"
+                    disabled>Delete Forever</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script type="module" src="js/app.js"></script>
+</body>
+
+</html>
